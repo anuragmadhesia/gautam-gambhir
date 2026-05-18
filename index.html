@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gautam Gambhir — A Legend's Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Rajdhani:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════════════ */
+:root {
+  --bg:       #050B14;
+  --surface:  #090F1A;
+  --blue:     #2B7EC1;
+  --blue-dim: rgba(43,126,193,0.14);
+  --crimson:  #C0392B;
+  --silver:   #D8E4EE;
+  --muted:    #506070;
+  --dim:      #1A2530;
+  --t-head:   'Cinzel', serif;
+  --t-label:  'Rajdhani', sans-serif;
+  --t-body:   'EB Garamond', serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--silver);
+  font-family: var(--t-body);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* Grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 0.5;
+}
+
+/* ═══════════════════════════════════════════════
+   TIMELINE SIDEBAR
+═══════════════════════════════════════════════ */
+#timeline {
+  position: fixed;
+  right: 1.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.t-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--muted);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  flex-shrink: 0;
+}
+.t-dot.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 0 14px rgba(43,126,193,0.7);
+}
+.t-dot::before {
+  content: attr(data-label);
+  position: absolute;
+  right: 1.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--t-label);
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.t-dot:hover::before, .t-dot.active::before { opacity: 1; color: var(--blue); }
+
+.t-seg {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(to bottom, rgba(80,96,112,0.5), rgba(80,96,112,0.1));
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   HERO SECTION
+═══════════════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+  padding: 2rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 60%, rgba(43,126,193,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 50% 100%, rgba(192,57,43,0.05) 0%, transparent 70%),
+    var(--bg);
+  overflow: hidden;
+}
+
+.hero-top-line {
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent);
+}
+.hero-bottom-line {
+  position: absolute;
+  bottom: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(43,126,193,0.3), transparent);
+}
+
+.hero-eyebrow {
+  font-family: var(--t-label);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.55em;
+  color: var(--blue);
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: riseUp 1.2s 0.4s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+
+.hero-name {
+  font-family: var(--t-head);
+  font-size: clamp(3.2rem, 11vw, 9.5rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  background: linear-gradient(160deg, #ffffff 0%, var(--blue) 50%, var(--crimson) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0;
+  animation: riseUp 1.2s 0.7s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+
+.hero-subtitle {
+  font-family: var(--t-body);
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  color: var(--muted);
+  margin-top: 1.8rem;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  animation: riseUp 1.2s 1s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+
+.hero-ornament {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem auto;
+  opacity: 0;
+  animation: fadeIn 1s 1.4s forwards;
+}
+.hero-ornament-line { flex: 1; max-width: 80px; height: 1px; background: var(--blue); opacity: 0.4; }
+.hero-ornament-cross {
+  display: grid;
+  grid-template: 2px / 20px;
+  gap: 8px;
+  align-items: center;
+  position: relative;
+}
+.hero-ornament-cross::before,
+.hero-ornament-cross::after {
+  content: '';
+  display: block;
+}
+.hero-ornament-diamond {
+  width: 6px; height: 6px;
+  background: var(--crimson);
+  transform: rotate(45deg);
+}
+
+.hero-date {
+  font-family: var(--t-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  color: rgba(43,126,193,0.7);
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeIn 1s 1.7s forwards;
+}
+
+.scroll-prompt {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  opacity: 0;
+  animation: fadeIn 1s 2.2s forwards;
+}
+.scroll-prompt span {
+  font-family: var(--t-label);
+  font-size: 0.55rem;
+  letter-spacing: 0.45em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px;
+  height: 55px;
+  background: linear-gradient(to bottom, var(--blue), transparent);
+  animation: pulse 2.5s infinite;
+}
+
+/* ═══════════════════════════════════════════════
+   CHAPTER SECTIONS
+═══════════════════════════════════════════════ */
+.chapter {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 7rem 5rem 7rem 7rem;
+  gap: 5rem;
+  position: relative;
+}
+.chapter.reverse { direction: rtl; }
+.chapter.reverse > * { direction: ltr; }
+
+.chapter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 55% 75% at var(--gx,30%) 50%, var(--gc, transparent) 0%, transparent 70%);
+}
+
+/* CHAPTER TEXT */
+.ch-label {
+  font-family: var(--t-label);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.55em;
+  color: var(--blue);
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s 0s, transform 0.9s 0s;
+}
+.ch-year {
+  font-family: var(--t-head);
+  font-size: clamp(4.5rem, 8vw, 7.5rem);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(43,126,193,0.18);
+  line-height: 1;
+  margin-bottom: -0.6rem;
+  opacity: 0;
+  transform: translateX(-25px);
+  transition: opacity 0.9s 0.1s, transform 0.9s 0.1s;
+}
+.ch-title {
+  font-family: var(--t-head);
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--silver);
+  margin-bottom: 1.6rem;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s 0.25s, transform 0.9s 0.25s;
+}
+.ch-rule {
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--crimson), transparent);
+  margin-bottom: 1.8rem;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 0.6s 0.4s, transform 0.6s 0.4s;
+}
+.ch-body {
+  font-family: var(--t-body);
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  line-height: 1.95;
+  color: #6A828F;
+  min-height: 5em;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s 0.5s, transform 0.9s 0.5s;
+}
+.cursor-blink {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  background: var(--blue);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 0.65s step-end infinite;
+}
+
+/* VISIBLE STATE */
+.chapter.vis .ch-label,
+.chapter.vis .ch-year,
+.chapter.vis .ch-title,
+.chapter.vis .ch-body { opacity: 1; transform: none; }
+.chapter.vis .ch-rule  { opacity: 1; transform: scaleX(1); }
+
+.ch-divider {
+  position: absolute;
+  bottom: 0; left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(43,126,193,0.1), transparent);
+}
+
+/* ═══════════════════════════════════════════════
+   PHOTO / VISUAL AREA
+═══════════════════════════════════════════════ */
+.ch-visual {
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-pin {
+  position: relative;
+  cursor: zoom-in;
+  transform: rotate(var(--rot,0deg)) scale(0.85);
+  opacity: 0;
+  filter: brightness(0.9) saturate(0.8);
+  transition: filter 0.4s;
+}
+.photo-pin:hover {
+  transform: rotate(0deg) scale(1.04) !important;
+  z-index: 20;
+  filter: brightness(1) saturate(1);
+}
+.chapter.vis .photo-pin {
+  opacity: 1;
+  transform: rotate(var(--rot, 0deg)) scale(1);
+  transition: opacity 0.8s var(--pd,0.6s), transform 0.8s var(--pd,0.6s) cubic-bezier(0.34,1.56,0.64,1), filter 0.4s;
+}
+
+/* Blueprint / technical frame style */
+.polaroid {
+  background: #0B1520;
+  padding: 10px 10px 40px;
+  box-shadow:
+    0 25px 70px rgba(0,0,0,0.9),
+    0 0 0 1px rgba(43,126,193,0.12),
+    inset 0 0 0 1px rgba(43,126,193,0.05);
+  position: relative;
+}
+
+/* Metallic pin */
+.polaroid::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #90B8D0, #1A4A6A);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.8);
+}
+/* Blueprint corner marks */
+.polaroid::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(43,126,193,0.08);
+  pointer-events: none;
+}
+
+.polaroid img {
+  display: block;
+  width: 260px;
+  height: 230px;
+  object-fit: cover;
+  filter: sepia(10%) contrast(1.1) saturate(0.85) hue-rotate(190deg);
+}
+
+.polaroid .pcap {
+  position: absolute;
+  bottom: 10px;
+  left: 0; right: 0;
+  text-align: center;
+  font-family: var(--t-label);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.photo-pin.p2 {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+}
+.photo-pin.p2 .polaroid img { width: 200px; height: 170px; }
+.photo-pin.p3 {
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+}
+.photo-pin.p3 .polaroid img { width: 180px; height: 150px; }
+
+/* ═══════════════════════════════════════════════
+   HIGHLIGHT CALLOUT
+═══════════════════════════════════════════════ */
+.callout {
+  margin-top: 1.8rem;
+  padding: 1rem 1.2rem;
+  border-left: 2px solid var(--crimson);
+  background: rgba(192,57,43,0.04);
+  font-family: var(--t-body);
+  font-style: italic;
+  font-size: 1rem;
+  color: #8AA0A8;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateX(-15px);
+  transition: opacity 0.8s 0.9s, transform 0.8s 0.9s;
+}
+.chapter.vis .callout { opacity: 1; transform: none; }
+
+/* ═══════════════════════════════════════════════
+   LIGHTBOX
+═══════════════════════════════════════════════ */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(4,8,14,0.97);
+  z-index: 8000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+  backdrop-filter: blur(8px);
+}
+#lightbox.open { opacity: 1; pointer-events: all; }
+#lightbox img {
+  max-width: min(88vw, 900px);
+  max-height: 78vh;
+  object-fit: contain;
+  box-shadow: 0 0 120px rgba(43,126,193,0.15), 0 0 0 1px rgba(43,126,193,0.1);
+  transform: scale(0.92);
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  filter: sepia(5%) contrast(1.08) saturate(0.9) hue-rotate(190deg);
+}
+#lightbox.open img { transform: scale(1); }
+#lightbox-close {
+  position: absolute;
+  top: 1.8rem; right: 2.2rem;
+  font-size: 1.8rem;
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 1;
+  font-family: var(--t-label);
+  transition: color 0.3s, transform 0.3s;
+}
+#lightbox-close:hover { color: var(--blue); transform: rotate(90deg); }
+#lightbox-cap {
+  margin-top: 1.4rem;
+  font-family: var(--t-label);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════════════
+   WORLD CUP HIGHLIGHT SECTION
+═══════════════════════════════════════════════ */
+#worldcup-highlight {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 2rem;
+  position: relative;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 50%, rgba(192,57,43,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(43,126,193,0.05) 0%, transparent 70%),
+    var(--bg);
+  overflow: hidden;
+}
+
+.wc-number {
+  font-family: var(--t-head);
+  font-size: clamp(8rem, 25vw, 18rem);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(192,57,43,0.2);
+  line-height: 1;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  user-select: none;
+  pointer-events: none;
+}
+.wc-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+.wc-label {
+  font-family: var(--t-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.55em;
+  color: var(--crimson);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: riseUp 1s 0.2s forwards;
+}
+.wc-title {
+  font-family: var(--t-head);
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 900;
+  color: var(--silver);
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: riseUp 1s 0.5s forwards;
+}
+.wc-stat {
+  font-family: var(--t-head);
+  font-size: clamp(5rem, 15vw, 10rem);
+  font-weight: 900;
+  color: var(--crimson);
+  line-height: 1;
+  opacity: 0;
+  animation: riseUp 1s 0.8s forwards;
+  text-shadow: 0 0 80px rgba(192,57,43,0.4);
+}
+.wc-desc {
+  font-family: var(--t-body);
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--muted);
+  margin-top: 1rem;
+  opacity: 0;
+  animation: fadeIn 1s 1.3s forwards;
+}
+
+/* ═══════════════════════════════════════════════
+   RECORDS SECTION
+═══════════════════════════════════════════════ */
+#records {
+  min-height: 100vh;
+  padding: 8rem 6rem;
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(43,126,193,0.06) 0%, transparent 70%),
+    var(--bg);
+}
+.records-header { text-align: center; margin-bottom: 5rem; }
+.records-eyebrow {
+  font-family: var(--t-label);
+  font-size: 0.62rem;
+  letter-spacing: 0.55em;
+  color: var(--blue);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.records-title {
+  font-family: var(--t-head);
+  font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+  font-weight: 900;
+  color: var(--silver);
+  line-height: 1.05;
+}
+.records-title em { font-style: normal; color: var(--crimson); }
+.records-rule {
+  width: 50px; height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--crimson));
+  margin: 1.8rem auto;
+}
+
+.records-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1px;
+  max-width: 1100px;
+  margin: 0 auto;
+  background: rgba(43,126,193,0.06);
+  border: 1px solid rgba(43,126,193,0.08);
+}
+
+.rec-card {
+  padding: 2.5rem 2rem;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity 0.7s, transform 0.7s, background 0.4s;
+}
+.rec-card.vis { opacity: 1; transform: none; }
+.rec-card:hover { background: rgba(43,126,193,0.04); }
+.rec-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, var(--crimson), var(--blue));
+  transition: width 0.7s 0.2s;
+}
+.rec-card.vis::before { width: 100%; }
+.rec-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 40px; height: 40px;
+  border-right: 1px solid rgba(43,126,193,0.08);
+  border-bottom: 1px solid rgba(43,126,193,0.08);
+}
+
+.rec-num {
+  font-family: var(--t-head);
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 0.6rem;
+}
+.rec-num.red { color: var(--crimson); }
+.rec-lbl {
+  font-family: var(--t-body);
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* ═══════════════════════════════════════════════
+   FINALE
+═══════════════════════════════════════════════ */
+#finale {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 2rem;
+  background:
+    radial-gradient(ellipse 80% 80% at 50% 50%, rgba(43,126,193,0.06) 0%, transparent 70%),
+    var(--bg);
+  position: relative;
+}
+.finale-tag {
+  font-family: var(--t-label);
+  font-size: 0.6rem;
+  letter-spacing: 0.55em;
+  color: var(--blue);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: riseUp 1.2s 0.3s forwards;
+}
+.finale-quote {
+  font-family: var(--t-body);
+  font-style: italic;
+  font-size: clamp(1.5rem, 3.5vw, 2.8rem);
+  color: var(--silver);
+  max-width: 760px;
+  line-height: 1.4;
+  opacity: 0;
+  animation: riseUp 1.2s 0.7s forwards;
+}
+.finale-attr {
+  font-family: var(--t-label);
+  font-size: 0.62rem;
+  letter-spacing: 0.4em;
+  color: var(--muted);
+  margin-top: 1.5rem;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeIn 1s 1.3s forwards;
+}
+.finale-ornament {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  justify-content: center;
+  margin-top: 3rem;
+  opacity: 0;
+  animation: fadeIn 1s 1.8s forwards;
+}
+.finale-ornament-seg { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--blue)); }
+.finale-ornament-seg.r { background: linear-gradient(90deg, var(--crimson), transparent); }
+.finale-ornament-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--crimson);
+  margin: 0 0.6rem;
+}
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════ */
+@keyframes riseUp {
+  from { opacity:0; transform:translateY(30px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes pulse {
+  0%,100% { opacity:0.2; }
+  50% { opacity:1; }
+}
+@keyframes blink {
+  0%,100% { opacity:1; }
+  50% { opacity:0; }
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .chapter {
+    grid-template-columns: 1fr;
+    padding: 5rem 2rem;
+    gap: 3rem;
+  }
+  .chapter.reverse { direction: ltr; }
+  #timeline { display: none; }
+  .ch-visual { min-height: 300px; }
+  .polaroid img { width: 220px; height: 190px; }
+  .photo-pin.p2, .photo-pin.p3 { display: none; }
+  #records { padding: 5rem 2rem; }
+  .records-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 540px) {
+  .records-grid { grid-template-columns: 1fr; }
+  .hero-name { font-size: clamp(3rem, 14vw, 5rem); }
+}
+</style>
+</head>
+<body>
+
+<!-- ░░░ LIGHTBOX ░░░ -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <span id="lightbox-close" role="button" aria-label="Close">×</span>
+  <img id="lightbox-img" src="" alt="">
+  <p id="lightbox-cap"></p>
+</div>
+
+<!-- ░░░ TIMELINE SIDEBAR ░░░ -->
+<nav id="timeline" aria-label="Journey navigation">
+  <div class="t-dot active" data-label="Birth"      data-id="hero"></div>
+  <div class="t-seg"></div>
+  <div class="t-dot" data-label="Childhood"   data-id="s1"></div>
+  <div class="t-seg"></div>
+  <div class="t-dot" data-label="First Bat"   data-id="s2"></div>
+  <div class="t-seg"></div>
+  <div class="t-dot" data-label="Delhi Ranji" data-id="s3"></div>
+  <div class="t-seg"></div>
+  <div class="t-dot" data-label="India Debut" data-id="s4"></div>
+  <div class="t-seg"></div>
+  <div class="t-dot" data-label="T20 WC 2007" data-id="s5"></div>
+  <div class="t-seg"></div>
+  <div class="t-dot" data-label="The 97"      data-id="s6"></div>
+  <div class="t-seg"></div>
+  <div class="t-dot" data-label="Legacy"      data-id="s7"></div>
+  <div class="t-seg"></div>
+  <div class="t-dot" data-label="Records"     data-id="records"></div>
+</nav>
+
+<!-- ░░░ HERO ░░░ -->
+<section id="hero">
+  <div class="hero-top-line"></div>
+  <div class="hero-bottom-line"></div>
+  <div class="hero-eyebrow">14 October 1981 · Rajouri Garden, New Delhi</div>
+  <h1 class="hero-name">GAUTAM<br>GAMBHIR</h1>
+  <p class="hero-subtitle">The warrior opener who won India two World Cups</p>
+  <div class="hero-ornament">
+    <div class="hero-ornament-line"></div>
+    <div class="hero-ornament-diamond"></div>
+    <div class="hero-ornament-line"></div>
+  </div>
+  <div class="hero-date">The Fighter · The Captain · The Architect of Victory</div>
+  <div class="scroll-prompt">
+    <span>Scroll to begin</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ░░░ CHAPTER I — BIRTH ░░░ -->
+<section class="chapter" id="s1" style="--gx:80%; --gc:rgba(43,126,193,0.05);">
+  <div class="ch-text">
+    <div class="ch-label">Chapter I · 1981</div>
+    <div class="ch-year">1981</div>
+    <h2 class="ch-title">Born in<br>Rajouri Garden</h2>
+    <div class="ch-rule"></div>
+    <p class="ch-body" data-text="On the 14th of October, 1981, Deepak and Seema Gambhir welcomed their son Gautam into the world in Rajouri Garden, West Delhi. The neighbourhood was a tightly-knit community in the heart of the capital, where families lived close and children spilled into every lane. Gautam grew up in a household that valued both discipline and ambition. His grandfather, Banwari Lal Gambhir — a textile businessman — was a particularly towering presence in his life. In that household, hard work was not praised; it was simply expected. It was the only language the family knew."></p>
+  </div>
+  <div class="ch-visual">
+    <div class="photo-pin"
+         style="--rot:-3deg; --pd:0.6s;"
+         data-src="https://images.unsplash.com/photo-1570286424717-86d8a0082d9e?w=900&q=80"
+         data-cap="Rajouri Garden, West Delhi — where Gambhir's story began">
+      <div class="polaroid">
+        <img src="https://images.unsplash.com/photo-1570286424717-86d8a0082d9e?w=500&q=80" alt="Delhi streets" loading="lazy">
+        <div class="pcap">West Delhi · 1981</div>
+      </div>
+    </div>
+  </div>
+  <div class="ch-divider"></div>
+</section>
+
+<!-- ░░░ CHAPTER II — CHILDHOOD ░░░ -->
+<section class="chapter reverse" id="s2" style="--gx:25%; --gc:rgba(192,57,43,0.04);">
+  <div class="ch-text">
+    <div class="ch-label">Chapter II · 1986–1994</div>
+    <div class="ch-year">1989</div>
+    <h2 class="ch-title">Gully Cricket<br>and a Boy's Fire</h2>
+    <div class="ch-rule"></div>
+    <p class="ch-body" data-text="Gautam Gambhir discovered cricket the way most Delhi boys do — in the bylanes, with a taped ball and a wooden plank for a bat. But there was something in the way he played that was different from the start. He did not play for fun; he played to win. He kept score obsessively, he argued about LBW decisions in gully matches with the seriousness of an international umpire, and he never, ever gave his wicket away cheaply. By his early teens, he had graduated from the lane to the academy ground — and cricket was no longer just a game. It had become a mission."></p>
+    <div class="callout">"He was never just playing cricket. He was planning it." — a childhood teammate</div>
+  </div>
+  <div class="ch-visual">
+    <div class="photo-pin"
+         style="--rot:4deg; --pd:0.6s;"
+         data-src="https://images.unsplash.com/photo-1593766815891-e2c7a6c39ae9?w=900&q=80"
+         data-cap="Boys playing cricket on Delhi's famous maidans">
+      <div class="polaroid">
+        <img src="https://images.unsplash.com/photo-1593766815891-e2c7a6c39ae9?w=500&q=80" alt="Young cricketers" loading="lazy">
+        <div class="pcap">Delhi maidan · circa 1992</div>
+      </div>
+    </div>
+    <div class="photo-pin p2"
+         style="--rot:-6deg; --pd:0.9s;"
+         data-src="https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?w=900&q=80"
+         data-cap="Cricket bat — his first weapon of choice">
+      <div class="polaroid">
+        <img src="https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?w=400&q=80" alt="Cricket bat" loading="lazy">
+        <div class="pcap">First bat · 1991</div>
+      </div>
+    </div>
+  </div>
+  <div class="ch-divider"></div>
+</section>
+
+<!-- ░░░ CHAPTER III — FIRST CRICKET / ACADEMY ░░░ -->
+<section class="chapter" id="s3" style="--gx:75%; --gc:rgba(43,126,193,0.05);">
+  <div class="ch-text">
+    <div class="ch-label">Chapter III · 1993–1999</div>
+    <div class="ch-year">1994</div>
+    <h2 class="ch-title">Nets, Discipline<br>& Delhi Colours</h2>
+    <div class="ch-rule"></div>
+    <p class="ch-body" data-text="Gambhir enrolled at Modern School, Barakhamba Road — one of Delhi's finest schools with a proud cricketing tradition — and came under the guidance of coach Sanjay Bhardwaj. The school's nets became his second home. He worked on his technique with a methodical discipline rare for his age, drilling his defence until it was watertight. He went on to represent Delhi in the Vijay Merchant Trophy for under-16s, scoring runs with the composed assurance of a player twice his age. The opening slot suited him perfectly — he thrived on responsibility, on setting the platform, on being the man the team leaned upon at the very start."></p>
+  </div>
+  <div class="ch-visual">
+    <div class="photo-pin"
+         style="--rot:-4deg; --pd:0.6s;"
+         data-src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=900&q=80"
+         data-cap="Cricket grounds where Gambhir honed his craft for Delhi">
+      <div class="polaroid">
+        <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=500&q=80" alt="Cricket ground" loading="lazy">
+        <div class="pcap">Delhi academy · 1996</div>
+      </div>
+    </div>
+  </div>
+  <div class="ch-divider"></div>
+</section>
+
+<!-- ░░░ CHAPTER IV — INDIA DEBUT ░░░ -->
+<section class="chapter reverse" id="s4" style="--gx:30%; --gc:rgba(192,57,43,0.04);">
+  <div class="ch-text">
+    <div class="ch-label">Chapter IV · 2003–2004</div>
+    <div class="ch-year">2003</div>
+    <h2 class="ch-title">India Calls.<br>The Blue Helmet.</h2>
+    <div class="ch-rule"></div>
+    <p class="ch-body" data-text="After impressive showings in domestic cricket, Gautam Gambhir earned his India call-up at the age of 21. He made his ODI debut on April 11, 2003 against Bangladesh in Dhaka — a composed, measured innings that announced a player who would not be rattled by the big stage. His Test debut followed in November 2004 against Australia at Bangalore. He was dropped and recalled, dropped and recalled again — the kind of painful uncertainty that breaks lesser characters. He bore it with iron resolve. Every time he was left out, he came back with more runs. The selectors, eventually, had to stop ignoring him."></p>
+    <div class="callout">ODI Debut: 11 Apr 2003 · Dhaka, Bangladesh<br>Test Debut: 3 Nov 2004 · Bangalore, India</div>
+  </div>
+  <div class="ch-visual">
+    <div class="photo-pin"
+         style="--rot:4deg; --pd:0.6s;"
+         data-src="https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=900&q=80"
+         data-cap="The Indian tricolour — the flag Gambhir wore with fierce pride">
+      <div class="polaroid">
+        <img src="https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=500&q=80" alt="Indian flag" loading="lazy">
+        <div class="pcap">India debut · Apr 2003</div>
+      </div>
+    </div>
+    <div class="photo-pin p3"
+         style="--rot:-5deg; --pd:0.9s;"
+         data-src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=900&q=80"
+         data-cap="The grand arena of international cricket — now Gambhir's stage">
+      <div class="polaroid">
+        <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=400&q=80" alt="Cricket stadium" loading="lazy">
+        <div class="pcap">Test debut · Nov 2004</div>
+      </div>
+    </div>
+  </div>
+  <div class="ch-divider"></div>
+</section>
+
+<!-- ░░░ CHAPTER V — T20 WORLD CUP 2007 ░░░ -->
+<section class="chapter" id="s5" style="--gx:75%; --gc:rgba(43,126,193,0.06);">
+  <div class="ch-text">
+    <div class="ch-label">Chapter V · September 2007</div>
+    <div class="ch-year">2007</div>
+    <h2 class="ch-title">ICC T20 World Cup.<br>India's First.</h2>
+    <div class="ch-rule"></div>
+    <p class="ch-body" data-text="The inaugural ICC World Twenty20 in South Africa, 2007. India — under the captaincy of the young MS Dhoni — arrived as underdogs. Gautam Gambhir was their backbone at the top of the order: compact, fearless, and technically impeccable in a format that rewards aggression. In a tournament of lightning finishes and spinning storylines, Gambhir was India's steadiest hand. His runs were not always flashy, but they were always timely. When India defeated Pakistan in the final at Johannesburg on September 24, 2007, Gambhir's contribution throughout the campaign had been one of the defining factors. India had its first global T20 title — and Gambhir had his first winners' medal."></p>
+  </div>
+  <div class="ch-visual">
+    <div class="photo-pin"
+         style="--rot:-4deg; --pd:0.6s;"
+         data-src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900&q=80"
+         data-cap="Floodlit glory — India's T20 World Cup triumph, 2007">
+      <div class="polaroid">
+        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=500&q=80" alt="T20 World Cup stadium" loading="lazy">
+        <div class="pcap">Johannesburg · 24 Sept 2007</div>
+      </div>
+    </div>
+    <div class="photo-pin p2"
+         style="--rot:6deg; --pd:0.9s;"
+         data-src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=900&q=80"
+         data-cap="First World Cup — the first of two for Gambhir">
+      <div class="polaroid">
+        <img src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=400&q=80" alt="Trophy" loading="lazy">
+        <div class="pcap">World Champions · 2007</div>
+      </div>
+    </div>
+  </div>
+  <div class="ch-divider"></div>
+</section>
+
+<!-- ░░░ THE 97 — FULL BLEED CALLOUT ░░░ -->
+<section id="worldcup-highlight">
+  <div class="wc-number">97</div>
+  <div class="wc-content">
+    <div class="wc-label">2nd April 2011 · Wankhede Stadium, Mumbai</div>
+    <h2 class="wc-title">The Innings That<br>Won a World Cup</h2>
+    <div class="wc-stat">97</div>
+    <p class="wc-desc">Gautam Gambhir's 97 in the 2011 ODI World Cup Final against Sri Lanka — the innings that built the foundation for India's greatest cricketing moment. One of the great unsung performances in the history of the sport.</p>
+  </div>
+</section>
+
+<!-- ░░░ CHAPTER VI — 2011 WORLD CUP ░░░ -->
+<section class="chapter reverse" id="s6" style="--gx:25%; --gc:rgba(192,57,43,0.05);">
+  <div class="ch-text">
+    <div class="ch-label">Chapter VI · April 2011</div>
+    <div class="ch-year">2011</div>
+    <h2 class="ch-title">The Final. The 97.<br>The Second Medal.</h2>
+    <div class="ch-rule"></div>
+    <p class="ch-body" data-text="Wankhede Stadium, Mumbai, April 2, 2011. India needed 275 to win the ODI World Cup final against Sri Lanka. They were 114 for 3 when Gambhir came in — the match on a knife-edge. What followed was one of the finest innings in World Cup Final history. He batted with cold, unblinking authority against Murali, Malinga and company, striking the ball with precision and intent. He made 97 — just three runs short of a century that would have given him the headline. Instead he gave India the World Cup. When he was dismissed, the match was India's to lose. They did not. Dhoni finished it with a six. But the platform was Gambhir's, entirely."></p>
+    <div class="callout">97 runs off 122 balls. No century. No glory for himself. Just victory for India.</div>
+  </div>
+  <div class="ch-visual">
+    <div class="photo-pin"
+         style="--rot:3deg; --pd:0.6s;"
+         data-src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=900&q=80"
+         data-cap="The 2011 ICC ODI World Cup — 28 years in the making">
+      <div class="polaroid">
+        <img src="https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?w=500&q=80" alt="World Cup trophy" loading="lazy">
+        <div class="pcap">Wankhede Stadium · 2 Apr 2011</div>
+      </div>
+    </div>
+    <div class="photo-pin p3"
+         style="--rot:-5deg; --pd:0.9s;"
+         data-src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=900&q=80"
+         data-cap="The full house at Wankhede — 33,000 witnesses to history">
+      <div class="polaroid">
+        <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=400&q=80" alt="Wankhede Stadium" loading="lazy">
+        <div class="pcap">Mumbai · India wins!</div>
+      </div>
+    </div>
+  </div>
+  <div class="ch-divider"></div>
+</section>
+
+<!-- ░░░ CHAPTER VII — LEGACY ░░░ -->
+<section class="chapter" id="s7" style="--gx:75%; --gc:rgba(43,126,193,0.05);">
+  <div class="ch-text">
+    <div class="ch-label">Chapter VII · 2018–Present</div>
+    <div class="ch-year">2018</div>
+    <h2 class="ch-title">Beyond the<br>Boundary</h2>
+    <div class="ch-rule"></div>
+    <p class="ch-body" data-text="Gautam Gambhir retired from all forms of cricket in December 2018 after a Ranji Trophy match — quietly, without fanfare, exactly in the manner he had always lived. He then entered public life as a Member of Parliament from East Delhi, elected in 2019, throwing himself into politics with the same tenacity he had brought to opening the batting. In 2024, India called again — this time not to bat, but to coach. Appointed head coach of the Indian cricket team in July 2024, Gambhir stepped into perhaps the most demanding job in Indian sport. The fighter had become the strategist. The opener had become the architect."></p>
+  </div>
+  <div class="ch-visual">
+    <div class="photo-pin"
+         style="--rot:-4deg; --pd:0.6s;"
+         data-src="https://images.unsplash.com/photo-1593766815891-e2c7a6c39ae9?w=900&q=80"
+         data-cap="A new chapter — from cricketer to coach to statesman">
+      <div class="polaroid">
+        <img src="https://images.unsplash.com/photo-1593766815891-e2c7a6c39ae9?w=500&q=80" alt="Legacy" loading="lazy">
+        <div class="pcap">India Head Coach · Jul 2024</div>
+      </div>
+    </div>
+  </div>
+  <div class="ch-divider"></div>
+</section>
+
+<!-- ░░░ RECORDS ░░░ -->
+<section id="records">
+  <div class="records-header">
+    <div class="records-eyebrow">The Undefeated Legacy</div>
+    <h2 class="records-title">A Career<br><em>Built in Steel</em></h2>
+    <div class="records-rule"></div>
+  </div>
+  <div class="records-grid">
+    <div class="rec-card">
+      <div class="rec-num">2</div>
+      <div class="rec-lbl">ICC World Cup winners' medals — 2007 T20 World Cup and 2011 ODI World Cup. A feat matched by very few Indian cricketers</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">5238</div>
+      <div class="rec-lbl">ODI runs at an average above 39, including 11 centuries — a record that places him among India's finest limited-overs openers</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num red">4154</div>
+      <div class="rec-lbl">Test runs at an average of 41.95 with 9 centuries, including match-defining knocks against England, Australia and South Africa</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">97</div>
+      <div class="rec-lbl">His score in the 2011 World Cup Final — quite possibly the most important innings ever played in a World Cup Final by a non-centurion</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num red">2024</div>
+      <div class="rec-lbl">Appointed head coach of Team India — completing a remarkable journey from Delhi's bylanes to the dugout of one billion cricket fans</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">∞</div>
+      <div class="rec-lbl">A warrior's mentality that put the team above himself, every single time. The numbers will fade; the heart never will</div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ FINALE ░░░ -->
+<section id="finale">
+  <div>
+    <div class="finale-tag">The Story Never Ends</div>
+    <blockquote class="finale-quote">
+      "I don't play for records. I play for India, and India always comes first."
+    </blockquote>
+    <p class="finale-attr">— Gautam Gambhir</p>
+    <div class="finale-ornament">
+      <div class="finale-ornament-seg"></div>
+      <div class="finale-ornament-dot"></div>
+      <div class="finale-ornament-seg r"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ════════════════════════════════════
+   TIMELINE DOTS — SCROLL SYNC
+════════════════════════════════════ */
+const sectionOrder = ['hero','s1','s2','s3','s4','s5','s6','s7','records'];
+const dots = document.querySelectorAll('.t-dot');
+
+dots.forEach(dot => {
+  dot.addEventListener('click', () => {
+    const el = document.getElementById(dot.dataset.id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+function setActiveSection(id) {
+  const idx = sectionOrder.indexOf(id);
+  if (idx < 0) return;
+  dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+}
+
+/* ════════════════════════════════════
+   TYPEWRITER
+════════════════════════════════════ */
+function typeWriter(el, text, speed = 22) {
+  el.innerHTML = '';
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor-blink';
+  el.appendChild(cursor);
+  let i = 0;
+  function step() {
+    if (i < text.length) {
+      cursor.insertAdjacentText('beforebegin', text[i++]);
+      setTimeout(step, speed + Math.random() * 10);
+    } else {
+      setTimeout(() => { cursor.style.animation = 'none'; cursor.style.opacity = '0'; }, 600);
+    }
+  }
+  step();
+}
+
+/* ════════════════════════════════════
+   INTERSECTION OBSERVERS
+════════════════════════════════════ */
+const chapObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const ch = entry.target;
+    ch.classList.add('vis');
+    setActiveSection(ch.id);
+    const bodyEl = ch.querySelector('.ch-body[data-text]');
+    if (bodyEl && !bodyEl.dataset.typed) {
+      bodyEl.dataset.typed = '1';
+      setTimeout(() => typeWriter(bodyEl, bodyEl.dataset.text), 480);
+    }
+  });
+}, { threshold: 0.25 });
+
+document.querySelectorAll('.chapter').forEach(c => chapObs.observe(c));
+
+const heroObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) setActiveSection('hero');
+}, { threshold: 0.4 });
+heroObs.observe(document.getElementById('hero'));
+
+const recObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    setActiveSection('records');
+    document.querySelectorAll('.rec-card').forEach((c, i) => {
+      setTimeout(() => c.classList.add('vis'), i * 130);
+    });
+    recObs.disconnect();
+  });
+}, { threshold: 0.15 });
+recObs.observe(document.getElementById('records'));
+
+/* ════════════════════════════════════
+   LIGHTBOX
+════════════════════════════════════ */
+const lb    = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightbox-img');
+const lbCap = document.getElementById('lightbox-cap');
+const lbX   = document.getElementById('lightbox-close');
+
+function openLB(src, cap) {
+  lbImg.src = src;
+  lbCap.textContent = cap || '';
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLB() {
+  lb.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(() => { lbImg.src = ''; }, 400);
+}
+
+document.querySelectorAll('.photo-pin').forEach(pin => {
+  pin.addEventListener('click', () => openLB(pin.dataset.src, pin.dataset.cap));
+  pin.setAttribute('role', 'button');
+  pin.setAttribute('tabindex', '0');
+  pin.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') openLB(pin.dataset.src, pin.dataset.cap);
+  });
+});
+
+lbX.addEventListener('click', closeLB);
+lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+
+/* ════════════════════════════════════
+   PARALLAX GHOST YEARS
+════════════════════════════════════ */
+window.addEventListener('scroll', () => {
+  const sy = window.scrollY;
+  document.querySelectorAll('.ch-year').forEach(el => {
+    el.style.transform = `translateY(${sy * 0.01}px)`;
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
